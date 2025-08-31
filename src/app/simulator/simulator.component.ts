@@ -45,6 +45,11 @@ export class SimulatorComponent {
       return;
     }
 
+    if (this.simulatorForm.controls['simulation'].value <= 0) {
+      this.toastr.error('No of simulations must be greater than zero', 'Error');
+      return;
+    }
+
     Swal.fire({
       title: "Are you sure to run simulator ?",
       text: `You are running ${this.simulatorForm.controls['simulation'].value} 
