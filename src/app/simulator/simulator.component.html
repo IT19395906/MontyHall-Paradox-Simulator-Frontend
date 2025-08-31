@@ -1,0 +1,22 @@
+<div class="container mt-3">
+    <div class="card mx-auto w-75 rounded shadow">
+        <h2 class="text-center mt-3">Monty Hall Simulator</h2>
+        <div class="card-body">
+            <form [formGroup]="simulatorForm">
+                <div class="row minHeight">
+                    <mat-form-field appearance="outline" class="reduce-width">
+                        <mat-label>No of Simulations</mat-label>
+                        <input matInput type="text" placeholder="Enter no of simulations" formControlName="simulation"
+                            required maxlength="6" (keypress)="allowIntegers($event)"/>
+                        <mat-error *ngIf="simulatorForm.get('simulation')?.hasError('required')">No of Simulations is
+                            required</mat-error>
+                    </mat-form-field>
+                    <mat-checkbox formControlName="switchDoor" class=" form-group mt-1">
+                        Switch Door
+                    </mat-checkbox>
+                </div>
+                <button type="submit" (click)="onSubmit()" class="btn btn-primary mt-3">Run Simulator</button>
+            </form>
+        </div>
+    </div>
+</div>
