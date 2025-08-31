@@ -79,7 +79,8 @@ export class SimulatorComponent {
                        <p>Losses: ${this.simulatorResults?.noOfLosses}</p>
                        <p>Win Rate: ${this.simulatorResults?.winRate}%</p>`,
                 icon: 'info',
-                confirmButtonText: 'OK'
+                confirmButtonText: 'OK',
+                allowOutsideClick: false
               }).then(result => {
                 if (result.isConfirmed) {
                   this.initSimulatorForm();
